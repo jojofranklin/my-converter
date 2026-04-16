@@ -48,7 +48,7 @@ const QUALITY_OPTIONS: Record<Quality, { label: string; args: string[] }> = {
   small:    { label: 'Small (q=60)', args: ['-lossless', '0', '-quality', '60'] },
 };
 
-const FFMPEG_BASE = new URL('.', window.location.href).href;
+const FFMPEG_CDN = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
 
 function autoDpr(w: number): number {
   if (w < 500)  return 4;
@@ -89,8 +89,8 @@ export default function App() {
       setFfmpegLoading(true);
       try {
         await ffmpeg.load({
-          coreURL: await toBlobURL(`${FFMPEG_BASE}ffmpeg-core.js`, 'text/javascript'),
-          wasmURL: await toBlobURL(`${FFMPEG_BASE}ffmpeg-core.wasm`, 'application/wasm'),
+          coreURL: await toBlobURL(`${FFMPEG_CDN}/ffmpeg-core.js`, 'text/javascript'),
+          wasmURL: await toBlobURL(`${FFMPEG_CDN}/ffmpeg-core.wasm`, 'application/wasm'),
         });
         if (!cancelled) setFfmpegReady(true);
       } catch {
