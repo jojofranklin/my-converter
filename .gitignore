@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Large WASM — loaded from CDN at runtime, not committed
+public/ffmpeg-core.js
+public/ffmpeg-core.wasm
